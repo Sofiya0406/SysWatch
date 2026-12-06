@@ -14,7 +14,7 @@ syswatch/
 ├── database.py         MySQL connection, tables and queries
 ├── config.py           Reads settings from .env
 ├── schema.sql          Optional: the tables, if you want to create them by hand
-├── requirements.txt    Python package gunicorn
+├── requirements.txt    gunicorn
 ├── .env.example        Copy to .env and add your MySQL password
 ├── run.bat             Windows shortcut to start the app
 ├── templates/          HTML pages (Overview, Dashboard, Processes, History, Alerts, About)
