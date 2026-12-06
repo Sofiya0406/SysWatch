@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block heading %}Overview{% endblock %}
+{% block content %}
+{% from '_icons.html' import icon %}
+
+<section class="hero on-dark">
+  <div class="hero-copy">
+    <h2>{{ project.title }}</h2>
+    <p>A web-based monitor that reads CPU, memory, disk, network and running processes from the operating system, stores every reading in MySQL, and warns you when a limit is crossed.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="{{ url_for('dashboard') }}">Open live dashboard</a>
+      <a class="btn btn-ghost" href="{{ url_for('about') }}">Read project details</a>
+    </div>
+  </div>
+
+  <div class="live-panel" aria-label="Live system readings">
+    <div class="live-panel-head">
+      <strong>This computer, right now</strong>
+      <span data-live="clock">--:--:--</span>
+    </div>
+    <div class="gauges">
+      <div class="gauge" data-gauge="cpu" data-level="ok">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gauge-track" cx="60" cy="60" r="52"/><circle class="gauge-value" cx="60" cy="60" r="52"/></svg>
+        <div class="gauge-text"><strong>--</strong><span>CPU</span></div>
+      </div>
+      <div class="gauge" data-gauge="mem" data-level="ok">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gauge-track" cx="60" cy="60" r="52"/><circle class="gauge-value" cx="60" cy="60" r="52"/></svg>
+        <div class="gauge-text"><strong>--</strong><span>Memory</span></div>
+      </div>
+      <div class="gauge" data-gauge="disk" data-level="ok">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="gauge-track" cx="60" cy="60" r="52"/><circle class="gauge-value" cx="60" cy="60" r="52"/></svg>
+        <div class="gauge-text"><strong>--</strong><span>Disk</span></div>
+      </div>
+    </div>
+    <dl class="live-facts">
+      <div><dt>Processes</dt><dd data-live="process_count">--</dd></div>
+      <div><dt>Download</dt><dd data-live="net_recv">--</dd></div>
+      <div><dt>Upload</dt><dd data-live="net_sent">--</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="block">
+  <div class="block-head">
+    <h2>What the application does</h2>
+    <p>Four jobs, each with its own page.</p>
+  </div>
+  <div class="feature-list">
+    <article class="feature">
+      <span class="feature-icon">{{ icon('gauge') }}</span>
+      <div>
+        <h3>Watches resources live</h3>
+        <p>CPU load, per-core usage, memory, disk space and network speed refresh every two seconds on the <a href="{{ url_for('dashboard') }}">dashboard</a>.</p>
+      </div>
+    </article>
+    <article class="feature">
+      <span class="feature-icon">{{ icon('list') }}</span>
+      <div>
+        <h3>Lists and controls processes</h3>
+        <p>Search, sort and inspect every running process, and stop a misbehaving one from the <a href="{{ url_for('processes') }}">process manager</a>.</p>
+      </div>
+    </article>
+    <article class="feature">
+      <span class="feature-icon">{{ icon('clock') }}</span>
+      <div>
+        <h3>Keeps a history in MySQL</h3>
+        <p>Readings are saved every few seconds, so the <a href="{{ url_for('history') }}">history page</a> can chart the last hour, day or week and export it as CSV.</p>
+      </div>
+    </article>
+    <article class="feature">
+      <span class="feature-icon">{{ icon('bell') }}</span>
+      <div>
+        <h3>Raises alerts at your limits</h3>
+        <p>Set warning and critical limits for CPU, memory and disk. Crossing one creates an entry on the <a href="{{ url_for('alerts') }}">alerts page</a>.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block">
+  <div class="block-head">
+    <h2>How the data flows</h2>
+    <p>From the operating system to your screen in four steps.</p>
+  </div>
+  <ol class="flow">
+    <li><h3>Collect</h3><p>A background thread uses <code>psutil</code> to read system counters.</p></li>
+    <li><h3>Store</h3><p>Readings, process snapshots and alerts are written to MySQL.</p></li>
+    <li><h3>Serve</h3><p>Flask exposes the data as JSON endpoints under <code>/api</code>.</p></li>
+    <li><h3>Display</h3><p>This site draws gauges, charts and tables with Chart.js.</p></li>
+  </ol>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/overview.js') }}"></script>
+{% endblock %}

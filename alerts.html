@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Alerts{% endblock %}
+{% block heading %}Alerts and limits{% endblock %}
+{% block content %}
+<div class="grid grid-2-1 align-start">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Alert log</h2>
+      <div class="inline-actions">
+        <label class="check"><input type="checkbox" id="only-open"> Show unacknowledged only</label>
+        <button class="btn btn-quiet btn-sm" id="ack-all" type="button">Acknowledge all</button>
+      </div>
+    </div>
+    <div class="empty-state slim" id="alerts-db" hidden>
+      <p>MySQL is not connected, so alerts cannot be saved or shown. Check the <code>.env</code> file and restart the app.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Time</th><th>Level</th><th>Message</th><th></th></tr></thead>
+        <tbody id="alert-body"><tr><td colspan="4" class="empty-cell">Loading alerts</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Limits</h2></div>
+    <p class="muted">An alert is created when a reading reaches a limit. The same alert will not repeat for a few minutes.</p>
+    <form id="limits" class="limits" novalidate>
+      <fieldset>
+        <legend>CPU usage</legend>
+        <label class="field"><span>Warning at (%)</span><input type="number" name="cpu_warn" min="1" max="100" step="1" required></label>
+        <label class="field"><span>Critical at (%)</span><input type="number" name="cpu_crit" min="1" max="100" step="1" required></label>
+      </fieldset>
+      <fieldset>
+        <legend>Memory usage</legend>
+        <label class="field"><span>Warning at (%)</span><input type="number" name="mem_warn" min="1" max="100" step="1" required></label>
+        <label class="field"><span>Critical at (%)</span><input type="number" name="mem_crit" min="1" max="100" step="1" required></label>
+      </fieldset>
+      <fieldset>
+        <legend>Disk usage</legend>
+        <label class="field"><span>Warning at (%)</span><input type="number" name="disk_warn" min="1" max="100" step="1" required></label>
+        <label class="field"><span>Critical at (%)</span><input type="number" name="disk_crit" min="1" max="100" step="1" required></label>
+      </fieldset>
+      <button class="btn btn-primary" type="submit">Save limits</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+{% endblock %}

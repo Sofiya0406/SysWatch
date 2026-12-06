@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}About the project{% endblock %}
+{% block heading %}About the project{% endblock %}
+{% block content %}
+<article class="doc">
+  <header class="doc-head">
+    <h2>{{ project.title }}</h2>
+    <dl class="meta">
+      <div><dt>Student</dt><dd>{{ project.student }}</dd></div>
+      <div><dt>Register number</dt><dd>{{ project.register_no }}</dd></div>
+      <div><dt>Department</dt><dd>{{ project.department }}</dd></div>
+      <div><dt>University</dt><dd>{{ project.university }}</dd></div>
+      <div><dt>Project guide</dt><dd>{{ project.guide }}</dd></div>
+      <div><dt>Academic year</dt><dd>{{ project.year }}</dd></div>
+    </dl>
+  </header>
+
+  <section>
+    <h3>Abstract</h3>
+    <p>Operating systems expose a large amount of information about how a computer is being used, but it is usually spread across separate tools. This project brings it together in one web application. It reads processor, memory, disk, network and process data directly from the operating system, shows it live in the browser, stores it in a MySQL database, and warns the user when a resource crosses a limit they choose.</p>
+  </section>
+
+  <section>
+    <h3>Objectives</h3>
+    <ul>
+      <li>Read system-level resource data from the operating system without any manual input.</li>
+      <li>List running processes with their CPU, memory, thread and status details.</li>
+      <li>Let an authorised user end a process that is using too many resources.</li>
+      <li>Keep a time-stamped history of usage so trends can be reviewed later.</li>
+      <li>Raise warning and critical alerts when configurable limits are reached.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Modules</h3>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Module</th><th>Page</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Live monitor</td><td><a href="{{ url_for('dashboard') }}">Dashboard</a></td><td>Shows CPU, per-core load, memory, disk and network speed in real time.</td></tr>
+          <tr><td>Process manager</td><td><a href="{{ url_for('processes') }}">Processes</a></td><td>Searches, sorts and stops running processes.</td></tr>
+          <tr><td>History</td><td><a href="{{ url_for('history') }}">History</a></td><td>Charts stored readings over 1 hour to 7 days and exports CSV.</td></tr>
+          <tr><td>Alerting</td><td><a href="{{ url_for('alerts') }}">Alerts</a></td><td>Compares readings with saved limits and logs alerts.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>Technology used</h3>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Layer</th><th>Technology</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>System access</td><td>Python, psutil</td><td>Reads CPU, memory, disk, network and process data from the operating system.</td></tr>
+          <tr><td>Back end</td><td>Flask</td><td>Serves the pages and the JSON API, and runs the background sampler thread.</td></tr>
+          <tr><td>Database</td><td>MySQL, mysql-connector-python</td><td>Stores readings, process snapshots, alerts and settings.</td></tr>
+          <tr><td>Front end</td><td>HTML, CSS, JavaScript, Chart.js</td><td>Draws gauges, charts and tables and refreshes them from the API.</td></tr>
+          <tr><td>Editor</td><td>Visual Studio Code</td><td>Development environment.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>Database design</h3>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Table</th><th>Holds</th><th>Written</th></tr></thead>
+        <tbody>
+          <tr><td><code>metrics</code></td><td>CPU, memory, swap, disk, network and process count</td><td>Every few seconds</td></tr>
+          <tr><td><code>process_log</code></td><td>Top five processes by CPU</td><td>Once a minute</td></tr>
+          <tr><td><code>alerts</code></td><td>Metric, level, value, limit, message, acknowledged flag</td><td>When a limit is crossed</td></tr>
+          <tr><td><code>settings</code></td><td>Warning and critical limits</td><td>When limits are saved</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h3>Limits and future work</h3>
+    <ul>
+      <li>The application monitors the computer it runs on. Monitoring several machines would need a small agent on each one.</li>
+      <li>Ending some system processes needs administrator rights, and a few are protected on purpose.</li>
+      <li>Possible extensions: e-mail or SMS notification, user login, per-process history charts and temperature sensors.</li>
+    </ul>
+  </section>
+</article>
+{% endblock %}

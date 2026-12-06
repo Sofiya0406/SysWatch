@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Live dashboard{% endblock %}
+{% block content %}
+
+<section class="grid grid-4">
+  <article class="panel kpi" data-kpi="cpu" data-level="ok">
+    <h2>CPU usage</h2>
+    <strong class="kpi-value" data-v>--</strong>
+    <div class="meter"><span data-bar></span></div>
+    <p class="kpi-sub" data-sub>Waiting for data</p>
+  </article>
+  <article class="panel kpi" data-kpi="mem" data-level="ok">
+    <h2>Memory</h2>
+    <strong class="kpi-value" data-v>--</strong>
+    <div class="meter"><span data-bar></span></div>
+    <p class="kpi-sub" data-sub>Waiting for data</p>
+  </article>
+  <article class="panel kpi" data-kpi="disk" data-level="ok">
+    <h2>Disk</h2>
+    <strong class="kpi-value" data-v>--</strong>
+    <div class="meter"><span data-bar></span></div>
+    <p class="kpi-sub" data-sub>Waiting for data</p>
+  </article>
+  <article class="panel kpi" data-kpi="net" data-level="ok">
+    <h2>Network download</h2>
+    <strong class="kpi-value" data-v>--</strong>
+    <div class="meter"><span data-bar></span></div>
+    <p class="kpi-sub" data-sub>Waiting for data</p>
+  </article>
+</section>
+
+<section class="grid grid-2-1">
+  <article class="panel">
+    <div class="panel-head"><h2>CPU and memory</h2><span class="muted">Last 2 minutes</span></div>
+    <div class="chart-box"><canvas id="chart-live" aria-label="Live CPU and memory chart" role="img"></canvas></div>
+  </article>
+  <article class="panel">
+    <div class="panel-head"><h2>CPU cores</h2><span class="muted" id="core-count"></span></div>
+    <div class="cores" id="cores"></div>
+  </article>
+</section>
+
+<section class="grid grid-2">
+  <article class="panel">
+    <div class="panel-head"><h2>Network speed</h2><span class="muted">KB per second</span></div>
+    <div class="chart-box chart-short"><canvas id="chart-net" aria-label="Live network chart" role="img"></canvas></div>
+  </article>
+  <article class="panel">
+    <div class="panel-head"><h2>This computer</h2></div>
+    <dl class="info-list" id="sysinfo"><div><dt>Loading</dt><dd>...</dd></div></dl>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Busiest processes</h2>
+    <a class="link" href="{{ url_for('processes') }}">See all processes</a>
+  </div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Process</th><th>PID</th><th class="num">CPU</th><th class="num">Memory</th></tr></thead>
+      <tbody id="top-procs"><tr><td colspan="4" class="empty-cell">Loading processes</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

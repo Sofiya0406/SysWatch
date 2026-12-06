@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block heading %}History from MySQL{% endblock %}
+{% block content %}
+{% from '_icons.html' import icon %}
+
+<section class="toolbar toolbar-plain">
+  <div class="segmented" role="group" aria-label="Time range" id="range">
+    <button type="button" data-range="1h" class="on">1 hour</button>
+    <button type="button" data-range="6h">6 hours</button>
+    <button type="button" data-range="24h">24 hours</button>
+    <button type="button" data-range="7d">7 days</button>
+  </div>
+  <a class="btn btn-quiet" id="export" href="/api/export/metrics.csv?range=1h">{{ icon('download') }}Export CSV</a>
+</section>
+
+<div class="empty-state" id="db-empty" hidden>
+  <h2>MySQL is not connected</h2>
+  <p>History is read from the database. Open the <code>.env</code> file, check <code>DB_USER</code> and <code>DB_PASSWORD</code>, make sure MySQL is running, then restart the app.</p>
+</div>
+
+<div id="history-body">
+  <section class="grid grid-4">
+    <article class="panel stat"><h2>Average CPU</h2><strong id="s-cpu-avg">--</strong></article>
+    <article class="panel stat"><h2>Peak CPU</h2><strong id="s-cpu-max">--</strong></article>
+    <article class="panel stat"><h2>Average memory</h2><strong id="s-mem-avg">--</strong></article>
+    <article class="panel stat"><h2>Readings stored</h2><strong id="s-samples">--</strong></article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>CPU, memory and disk</h2><span class="muted" id="bucket-note"></span></div>
+    <div class="chart-box chart-tall"><canvas id="chart-hist" aria-label="Historical resource usage chart" role="img"></canvas></div>
+  </section>
+
+  <section class="grid grid-2">
+    <article class="panel">
+      <div class="panel-head"><h2>Network speed</h2><span class="muted">KB per second</span></div>
+      <div class="chart-box chart-short"><canvas id="chart-hist-net" aria-label="Historical network chart" role="img"></canvas></div>
+    </article>
+    <article class="panel">
+      <div class="panel-head"><h2>Biggest CPU consumers</h2><span class="muted">From saved snapshots</span></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Process</th><th class="num">Avg CPU</th><th class="num">Peak CPU</th><th class="num">Avg memory</th></tr></thead>
+          <tbody id="top-hist"><tr><td colspan="4" class="empty-cell">No snapshots yet. They are saved once a minute.</td></tr></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

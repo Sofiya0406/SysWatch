@@ -1,0 +1,63 @@
+{% from '_icons.html' import icon %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Overview{% endblock %} | {{ project.short }}</title>
+  <meta name="description" content="{{ project.title }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312233A'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-7h7' fill='none' stroke='%235FD6CB' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% set ep = request.endpoint %}
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('overview') }}">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1F3A5C"/><path d="M4 17h6l3-8 5 15 3-7h7" fill="none" stroke="#5FD6CB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><strong>{{ project.short }}</strong><small>Resource and process monitor</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ url_for('overview') }}" class="{{ 'active' if ep == 'overview' }}">{{ icon('home') }}Overview</a>
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if ep == 'dashboard' }}">{{ icon('gauge') }}Dashboard</a>
+      <a href="{{ url_for('processes') }}" class="{{ 'active' if ep == 'processes' }}">{{ icon('list') }}Processes</a>
+      <a href="{{ url_for('history') }}" class="{{ 'active' if ep == 'history' }}">{{ icon('clock') }}History</a>
+      <a href="{{ url_for('alerts') }}" class="{{ 'active' if ep == 'alerts' }}">{{ icon('bell') }}Alerts<span class="badge" id="alert-badge" hidden>0</span></a>
+      <a href="{{ url_for('about') }}" class="{{ 'active' if ep == 'about' }}">{{ icon('info') }}About the project</a>
+    </nav>
+    <div class="side-foot">
+      <div class="side-stat"><span>Host uptime</span><strong data-live="uptime">--</strong></div>
+      <div class="side-stat"><span>Database</span><strong id="side-db">Checking</strong></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">{{ icon('menu') }}</button>
+      <h1 class="page-heading">{% block heading %}Overview{% endblock %}</h1>
+      <div class="topbar-right">
+        <span class="pill" id="conn-pill" data-state="wait"><i></i><span>Connecting</span></span>
+        <span class="pill pill-db" id="db-pill" data-state="wait">{{ icon('db') }}<span>MySQL</span></span>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <span>{{ project.title }}</span>
+      <span>{{ project.student }}, Reg. no. {{ project.register_no }}</span>
+    </footer>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Processes{% endblock %}
+{% block heading %}Process manager{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="toolbar">
+    <label class="field grow">
+      <span>Search</span>
+      <input type="search" id="q" placeholder="Process name or PID" autocomplete="off">
+    </label>
+    <label class="field">
+      <span>Sort by</span>
+      <select id="sort">
+        <option value="cpu">CPU usage</option>
+        <option value="mem">Memory usage</option>
+        <option value="name">Name</option>
+        <option value="pid">PID</option>
+      </select>
+    </label>
+    <button class="btn btn-quiet" id="pause" type="button" aria-pressed="false">Pause updates</button>
+  </div>
+  <p class="muted" id="proc-count" role="status">Loading processes</p>
+
+  <div class="table-wrap">
+    <table class="table table-procs">
+      <thead>
+        <tr><th>Process</th><th>PID</th><th>User</th><th>Status</th><th class="num">CPU</th><th class="num">Memory</th><th class="num">RAM</th><th class="num">Threads</th><th></th></tr>
+      </thead>
+      <tbody id="proc-body"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/processes.js') }}"></script>
+{% endblock %}
